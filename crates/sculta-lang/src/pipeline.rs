@@ -2413,6 +2413,9 @@ impl<'a> Parser<'a> {
                         }
                         inst_bbs.push(ibb);
                     }
+                    // `at=[...]` is intentional multi-body placement, not a modelling mistake:
+                    // tag it so lint does not report the shells as floating debris.
+                    combined.tag_all_faces("instanced");
                     mesh = combined;
                 }
             }
